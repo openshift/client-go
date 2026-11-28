@@ -60,6 +60,10 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1.BootImageSkewEnforcementConfigApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("BootImageSkewEnforcementStatus"):
 		return &operatorv1.BootImageSkewEnforcementStatusApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("CanaryNodePlacement"):
+		return &operatorv1.CanaryNodePlacementApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("CanaryToleration"):
+		return &operatorv1.CanaryTolerationApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("Capability"):
 		return &operatorv1.CapabilityApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("CapabilityVisibility"):
@@ -210,6 +214,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1.IBMLoadBalancerParametersApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("Ingress"):
 		return &operatorv1.IngressApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IngressCanary"):
+		return &operatorv1.IngressCanaryApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressController"):
 		return &operatorv1.IngressControllerApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerCaptureHTTPCookie"):
@@ -220,6 +226,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1.IngressControllerCaptureHTTPHeaderApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerCaptureHTTPHeaders"):
 		return &operatorv1.IngressControllerCaptureHTTPHeadersApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IngressControllerContainerResource"):
+		return &operatorv1.IngressControllerContainerResourceApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerHTTPHeader"):
 		return &operatorv1.IngressControllerHTTPHeaderApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerHTTPHeaderActions"):
@@ -232,6 +240,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1.IngressControllerHTTPUniqueIdHeaderPolicyApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerLogging"):
 		return &operatorv1.IngressControllerLoggingApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IngressControllerResources"):
+		return &operatorv1.IngressControllerResourcesApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerSetHTTPHeader"):
 		return &operatorv1.IngressControllerSetHTTPHeaderApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerSpec"):
