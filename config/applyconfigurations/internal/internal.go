@@ -6,7 +6,7 @@ import (
 	fmt "fmt"
 	sync "sync"
 
-	typed "sigs.k8s.io/structured-merge-diff/v6/typed"
+	typed "sigs.k8s.io/structured-merge-diff/v7/typed"
 )
 
 func Parser() *typed.Parser {
@@ -4394,7 +4394,7 @@ var schemaYAML = typed.YAMLObject(`types:
           elementType:
             scalar: string
           elementRelationship: associative
-    - name: timeoutSeconds
+    - name: timeoutMilliseconds
       type:
         scalar: numeric
     - name: tlsConfig
@@ -4489,6 +4489,27 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         namedType: com.github.openshift.api.config.v1alpha1.SecretKeySelector
       default: {}
+- name: com.github.openshift.api.config.v1alpha1.BodySizeEnforcement
+  map:
+    fields:
+    - name: custom
+      type:
+        namedType: com.github.openshift.api.config.v1alpha1.BodySizeEnforcementCustomConfig
+      default: {}
+    - name: mode
+      type:
+        scalar: string
+    unions:
+    - discriminator: mode
+      fields:
+      - fieldName: custom
+        discriminatorValue: Custom
+- name: com.github.openshift.api.config.v1alpha1.BodySizeEnforcementCustomConfig
+  map:
+    fields:
+    - name: maxSizeBytes
+      type:
+        scalar: numeric
 - name: com.github.openshift.api.config.v1alpha1.ClusterMonitoring
   map:
     fields:
@@ -5335,12 +5356,13 @@ var schemaYAML = typed.YAMLObject(`types:
           elementRelationship: associative
           keys:
           - name
+    - name: bodySizeEnforcement
+      type:
+        namedType: com.github.openshift.api.config.v1alpha1.BodySizeEnforcement
+      default: {}
     - name: collectionProfile
       type:
         scalar: string
-    - name: enforcedBodySizeLimitBytes
-      type:
-        scalar: numeric
     - name: externalLabels
       type:
         list:
