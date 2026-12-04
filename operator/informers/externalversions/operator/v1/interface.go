@@ -24,6 +24,8 @@ type Interface interface {
 	DNSes() DNSInformer
 	// Etcds returns a EtcdInformer.
 	Etcds() EtcdInformer
+	// Ingresses returns a IngressInformer.
+	Ingresses() IngressInformer
 	// IngressControllers returns a IngressControllerInformer.
 	IngressControllers() IngressControllerInformer
 	// InsightsOperators returns a InsightsOperatorInformer.
@@ -105,6 +107,11 @@ func (v *version) DNSes() DNSInformer {
 // Etcds returns a EtcdInformer.
 func (v *version) Etcds() EtcdInformer {
 	return &etcdInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
+}
+
+// Ingresses returns a IngressInformer.
+func (v *version) Ingresses() IngressInformer {
+	return &ingressInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
 // IngressControllers returns a IngressControllerInformer.
