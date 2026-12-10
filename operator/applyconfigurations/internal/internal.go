@@ -6,7 +6,7 @@ import (
 	fmt "fmt"
 	sync "sync"
 
-	typed "sigs.k8s.io/structured-merge-diff/v6/typed"
+	typed "sigs.k8s.io/structured-merge-diff/v7/typed"
 )
 
 func Parser() *typed.Parser {
@@ -599,6 +599,33 @@ var schemaYAML = typed.YAMLObject(`types:
         scalar: numeric
       default: 0
     - name: version
+      type:
+        scalar: string
+- name: com.github.openshift.api.operator.v1.CanaryNodePlacement
+  map:
+    fields:
+    - name: tolerations
+      type:
+        list:
+          elementType:
+            namedType: com.github.openshift.api.operator.v1.CanaryToleration
+          elementRelationship: atomic
+- name: com.github.openshift.api.operator.v1.CanaryToleration
+  map:
+    fields:
+    - name: effect
+      type:
+        scalar: string
+    - name: key
+      type:
+        scalar: string
+    - name: operator
+      type:
+        scalar: string
+    - name: tolerationSeconds
+      type:
+        scalar: numeric
+    - name: value
       type:
         scalar: string
 - name: com.github.openshift.api.operator.v1.Capability
@@ -1947,6 +1974,13 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         namedType: com.github.openshift.api.operator.v1.IngressStatus
       default: {}
+- name: com.github.openshift.api.operator.v1.IngressCanary
+  map:
+    fields:
+    - name: nodePlacement
+      type:
+        namedType: com.github.openshift.api.operator.v1.CanaryNodePlacement
+      default: {}
 - name: com.github.openshift.api.operator.v1.IngressController
   map:
     fields:
@@ -2020,6 +2054,18 @@ var schemaYAML = typed.YAMLObject(`types:
           elementType:
             namedType: com.github.openshift.api.operator.v1.IngressControllerCaptureHTTPHeader
           elementRelationship: atomic
+- name: com.github.openshift.api.operator.v1.IngressControllerContainerResource
+  map:
+    fields:
+    - name: limit
+      type:
+        namedType: io.k8s.apimachinery.pkg.api.resource.Quantity
+    - name: name
+      type:
+        scalar: string
+    - name: request
+      type:
+        namedType: io.k8s.apimachinery.pkg.api.resource.Quantity
 - name: com.github.openshift.api.operator.v1.IngressControllerHTTPHeader
   map:
     fields:
@@ -2100,6 +2146,25 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: access
       type:
         namedType: com.github.openshift.api.operator.v1.AccessLogging
+- name: com.github.openshift.api.operator.v1.IngressControllerResources
+  map:
+    fields:
+    - name: haproxy
+      type:
+        list:
+          elementType:
+            namedType: com.github.openshift.api.operator.v1.IngressControllerContainerResource
+          elementRelationship: associative
+          keys:
+          - name
+    - name: router
+      type:
+        list:
+          elementType:
+            namedType: com.github.openshift.api.operator.v1.IngressControllerContainerResource
+          elementRelationship: associative
+          keys:
+          - name
 - name: com.github.openshift.api.operator.v1.IngressControllerSetHTTPHeader
   map:
     fields:
@@ -2160,6 +2225,10 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: replicas
       type:
         scalar: numeric
+    - name: resources
+      type:
+        namedType: com.github.openshift.api.operator.v1.IngressControllerResources
+      default: {}
     - name: routeAdmission
       type:
         namedType: com.github.openshift.api.operator.v1.RouteAdmissionPolicy
@@ -2268,6 +2337,10 @@ var schemaYAML = typed.YAMLObject(`types:
 - name: com.github.openshift.api.operator.v1.IngressSpec
   map:
     fields:
+    - name: canary
+      type:
+        namedType: com.github.openshift.api.operator.v1.IngressCanary
+      default: {}
     - name: gatewayAPI
       type:
         namedType: com.github.openshift.api.operator.v1.GatewayAPIIngressConfig
@@ -5131,6 +5204,8 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: value
       type:
         scalar: string
+- name: io.k8s.apimachinery.pkg.api.resource.Quantity
+  scalar: untyped
 - name: io.k8s.apimachinery.pkg.apis.meta.v1.Condition
   map:
     fields:
