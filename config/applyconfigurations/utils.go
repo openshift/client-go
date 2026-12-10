@@ -538,6 +538,12 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &configv1alpha1.DropEqualActionConfigApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("GatherConfig"):
 		return &configv1alpha1.GatherConfigApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("GlobalPullCredential"):
+		return &configv1alpha1.GlobalPullCredentialApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("GlobalPullCredentialSpec"):
+		return &configv1alpha1.GlobalPullCredentialSpecApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("GlobalPullCredentialStatus"):
+		return &configv1alpha1.GlobalPullCredentialStatusApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("HashModActionConfig"):
 		return &configv1alpha1.HashModActionConfigApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("InsightsDataGather"):
@@ -650,6 +656,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &configv1alpha1.PrometheusRemoteWriteHeaderApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("QueueConfig"):
 		return &configv1alpha1.QueueConfigApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("RegistryAuth"):
+		return &configv1alpha1.RegistryAuthApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("RelabelActionConfig"):
 		return &configv1alpha1.RelabelActionConfigApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("RelabelConfig"):

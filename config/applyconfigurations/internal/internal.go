@@ -4647,6 +4647,48 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: storage
       type:
         namedType: com.github.openshift.api.config.v1alpha1.Storage
+- name: com.github.openshift.api.config.v1alpha1.GlobalPullCredential
+  map:
+    fields:
+    - name: apiVersion
+      type:
+        scalar: string
+    - name: kind
+      type:
+        scalar: string
+    - name: metadata
+      type:
+        namedType: io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta
+      default: {}
+    - name: spec
+      type:
+        namedType: com.github.openshift.api.config.v1alpha1.GlobalPullCredentialSpec
+      default: {}
+    - name: status
+      type:
+        namedType: com.github.openshift.api.config.v1alpha1.GlobalPullCredentialStatus
+      default: {}
+- name: com.github.openshift.api.config.v1alpha1.GlobalPullCredentialSpec
+  map:
+    fields:
+    - name: auth
+      type:
+        namedType: com.github.openshift.api.config.v1alpha1.RegistryAuth
+      default: {}
+    - name: hostname
+      type:
+        scalar: string
+- name: com.github.openshift.api.config.v1alpha1.GlobalPullCredentialStatus
+  map:
+    fields:
+    - name: conditions
+      type:
+        list:
+          elementType:
+            namedType: io.k8s.apimachinery.pkg.apis.meta.v1.Condition
+          elementRelationship: associative
+          keys:
+          - type
 - name: com.github.openshift.api.config.v1alpha1.HashModActionConfig
   map:
     fields:
@@ -5486,6 +5528,15 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         scalar: numeric
     - name: rateLimitedAction
+      type:
+        scalar: string
+- name: com.github.openshift.api.config.v1alpha1.RegistryAuth
+  map:
+    fields:
+    - name: password
+      type:
+        scalar: string
+    - name: username
       type:
         scalar: string
 - name: com.github.openshift.api.config.v1alpha1.RelabelActionConfig
