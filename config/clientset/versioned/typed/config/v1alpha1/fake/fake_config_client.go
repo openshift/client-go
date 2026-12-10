@@ -20,6 +20,10 @@ func (c *FakeConfigV1alpha1) ControllerManagers() v1alpha1.ControllerManagerInte
 	return newFakeControllerManagers(c)
 }
 
+func (c *FakeConfigV1alpha1) GlobalPullCredentials() v1alpha1.GlobalPullCredentialInterface {
+	return newFakeGlobalPullCredentials(c)
+}
+
 func (c *FakeConfigV1alpha1) InsightsDataGathers() v1alpha1.InsightsDataGatherInterface {
 	return newFakeInsightsDataGathers(c)
 }
