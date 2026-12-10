@@ -6,6 +6,8 @@ type ClusterMonitoringExpansion interface{}
 
 type ControllerManagerExpansion interface{}
 
+type GlobalPullCredentialExpansion interface{}
+
 type InsightsDataGatherExpansion interface{}
 
 type PKIExpansion interface{}

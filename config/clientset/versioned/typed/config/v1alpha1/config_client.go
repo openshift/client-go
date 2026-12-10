@@ -14,6 +14,7 @@ type ConfigV1alpha1Interface interface {
 	RESTClient() rest.Interface
 	ClusterMonitoringsGetter
 	ControllerManagersGetter
+	GlobalPullCredentialsGetter
 	InsightsDataGathersGetter
 	PKIsGetter
 }
@@ -29,6 +30,10 @@ func (c *ConfigV1alpha1Client) ClusterMonitorings() ClusterMonitoringInterface {
 
 func (c *ConfigV1alpha1Client) ControllerManagers() ControllerManagerInterface {
 	return newControllerManagers(c)
+}
+
+func (c *ConfigV1alpha1Client) GlobalPullCredentials() GlobalPullCredentialInterface {
+	return newGlobalPullCredentials(c)
 }
 
 func (c *ConfigV1alpha1Client) InsightsDataGathers() InsightsDataGatherInterface {

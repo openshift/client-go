@@ -10,6 +10,10 @@ type ClusterMonitoringListerExpansion interface{}
 // ControllerManagerLister.
 type ControllerManagerListerExpansion interface{}
 
+// GlobalPullCredentialListerExpansion allows custom methods to be added to
+// GlobalPullCredentialLister.
+type GlobalPullCredentialListerExpansion interface{}
+
 // InsightsDataGatherListerExpansion allows custom methods to be added to
 // InsightsDataGatherLister.
 type InsightsDataGatherListerExpansion interface{}

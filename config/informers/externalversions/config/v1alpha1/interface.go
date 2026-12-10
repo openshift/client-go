@@ -12,6 +12,8 @@ type Interface interface {
 	ClusterMonitorings() TypedClusterMonitoringInformer
 	// ControllerManagers returns a ControllerManagerInformer.
 	ControllerManagers() TypedControllerManagerInformer
+	// GlobalPullCredentials returns a GlobalPullCredentialInformer.
+	GlobalPullCredentials() TypedGlobalPullCredentialInformer
 	// InsightsDataGathers returns a InsightsDataGatherInformer.
 	InsightsDataGathers() TypedInsightsDataGatherInformer
 	// PKIs returns a PKIInformer.
@@ -37,6 +39,11 @@ func (v *version) ClusterMonitorings() TypedClusterMonitoringInformer {
 // ControllerManagers returns a TypedControllerManagerInformer.
 func (v *version) ControllerManagers() TypedControllerManagerInformer {
 	return &controllerManagerInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
+}
+
+// GlobalPullCredentials returns a TypedGlobalPullCredentialInformer.
+func (v *version) GlobalPullCredentials() TypedGlobalPullCredentialInformer {
+	return &globalPullCredentialInformer{factory: v.factory, tweakListOptions: v.tweakListOptions}
 }
 
 // InsightsDataGathers returns a TypedInsightsDataGatherInformer.
