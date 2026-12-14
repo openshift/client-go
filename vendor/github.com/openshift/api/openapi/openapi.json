@@ -6673,14 +6673,16 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "x-kubernetes-list-type": "atomic"
         },
         "currentHostnames": {
           "description": "currentHostnames is the list of current names used by the route. Typically, this list should consist of a single hostname, but if multiple hostnames are supported by the route the operator may write multiple entries to this list.",
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "x-kubernetes-list-type": "atomic"
         },
         "defaultHostname": {
           "description": "defaultHostname is the hostname of this route prior to customization.",
@@ -6702,7 +6704,8 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/com.github.openshift.api.config.v1.ObjectReference"
-          }
+          },
+          "x-kubernetes-list-type": "atomic"
         }
       }
     },
@@ -9186,7 +9189,8 @@
           "type": "array",
           "items": {
             "$ref": "#/definitions/com.github.openshift.api.config.v1.RequiredHSTSPolicy"
-          }
+          },
+          "x-kubernetes-list-type": "atomic"
         }
       }
     },
@@ -9919,7 +9923,7 @@
           "default": ""
         },
         "workerLatencyProfile": {
-          "description": "workerLatencyProfile determins the how fast the kubelet is updating the status and corresponding reaction of the cluster",
+          "description": "workerLatencyProfile determines how frequently the kubelet updates the status and how quickly the cluster reacts accordingly.",
           "type": "string"
         }
       }
@@ -10700,6 +10704,11 @@
             "type": "string"
           },
           "x-kubernetes-list-type": "atomic"
+        },
+        "maxAllowedAddressPairs": {
+          "description": "maxAllowedAddressPairs is the maximum number of allowed address pairs per Neutron port that the cluster currently uses, for example when calculating Egress IP capacity for nodes. It reflects the value of spec.platformSpec.openstack.maxAllowedAddressPairs once the platform has observed it. When set, the value is between 1 and 2,147,483,647 inclusive. When omitted, no value has been configured and the platform default is used. The default is subject to change over time and currently matches Neutron's default of 10.",
+          "type": "integer",
+          "format": "int32"
         },
         "nodeDNSIP": {
           "description": "nodeDNSIP is the IP address for the internal DNS used by the nodes. Unlike the one managed by the DNS operator, `NodeDNSIP` provides name resolution for the nodes themselves. There is no DNS-as-a-service for OpenStack deployments. In order to minimize necessary changes to the datacenter DNS, a DNS service is hosted as a static pod to serve those hostnames to the nodes in the cluster.",
@@ -11737,7 +11746,8 @@
           "type": "array",
           "items": {
             "type": "string"
-          }
+          },
+          "x-kubernetes-list-type": "atomic"
         },
         "includeSubDomainsPolicy": {
           "description": "includeSubDomainsPolicy means the HSTS Policy should apply to any subdomains of the host's domain name.  Thus, for the host bar.foo.com, if includeSubDomainsPolicy was set to RequireIncludeSubDomains: - the host app.bar.foo.com would inherit the HSTS Policy of bar.foo.com - the host bar.foo.com would inherit the HSTS Policy of bar.foo.com - the host foo.com would NOT inherit the HSTS Policy of bar.foo.com - the host def.foo.com would NOT inherit the HSTS Policy of bar.foo.com",
@@ -13170,8 +13180,8 @@
           },
           "x-kubernetes-list-type": "set"
         },
-        "timeoutSeconds": {
-          "description": "timeoutSeconds defines the timeout in seconds for requests to Alertmanager. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. Currently the default is 10 seconds. Minimum value is 1 second. Maximum value is 600 seconds (10 minutes).",
+        "timeoutMilliseconds": {
+          "description": "timeoutMilliseconds defines the timeout in milliseconds for requests to Alertmanager. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. Currently the default is 10000 milliseconds (10 seconds). Minimum value is 100 milliseconds. Maximum value is 600000 milliseconds (10 minutes).",
           "type": "integer",
           "format": "int32"
         },
@@ -13324,6 +13334,46 @@
           "description": "username defines the secret reference containing the username for basic authentication. The secret must exist in the openshift-monitoring namespace.",
           "default": {},
           "$ref": "#/definitions/com.github.openshift.api.config.v1alpha1.SecretKeySelector"
+        }
+      }
+    },
+    "com.github.openshift.api.config.v1alpha1.BodySizeEnforcement": {
+      "description": "BodySizeEnforcement configures the maximum size of the response body accepted from a scraped target. When mode is Custom, the custom field must be set, and it is forbidden otherwise.",
+      "type": "object",
+      "required": [
+        "mode"
+      ],
+      "properties": {
+        "custom": {
+          "description": "custom defines a fixed scrape response size limit. Required when mode is Custom, and forbidden otherwise.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.config.v1alpha1.BodySizeEnforcementCustomConfig"
+        },
+        "mode": {
+          "description": "mode selects how the scrape response size limit is determined. This field is required. Valid values are Automatic, Custom and None. When set to Automatic, the Cluster Monitoring Operator calculates an appropriate limit based on cluster pod capacity. When set to Custom, the limit is taken from the custom field. When set to None, no limit is configured.",
+          "type": "string"
+        }
+      },
+      "x-kubernetes-unions": [
+        {
+          "discriminator": "mode",
+          "fields-to-discriminateBy": {
+            "custom": "Custom"
+          }
+        }
+      ]
+    },
+    "com.github.openshift.api.config.v1alpha1.BodySizeEnforcementCustomConfig": {
+      "description": "BodySizeEnforcementCustomConfig defines a fixed scrape response size limit.",
+      "type": "object",
+      "required": [
+        "maxSizeBytes"
+      ],
+      "properties": {
+        "maxSizeBytes": {
+          "description": "maxSizeBytes defines the maximum size in bytes of the response body accepted from a scraped target. If a scraped target's body response is larger than the limit, the scrape will fail. This helps protect Prometheus from targets that return excessively large responses. The value is specified in bytes (e.g., 4194304 for 4MB, 1073741824 for 1GB). Minimum value is 1048576 (1MiB). Maximum value is 1073741824 (1GB). This field is required.",
+          "type": "integer",
+          "format": "int64"
         }
       }
     },
@@ -14887,14 +14937,14 @@
           ],
           "x-kubernetes-list-type": "map"
         },
+        "bodySizeEnforcement": {
+          "description": "bodySizeEnforcement configures the maximum size of the response body accepted from a scraped target. If a scraped target's body response is larger than the limit, the scrape will fail. This helps protect Prometheus from targets that return excessively large responses. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The current default is to calculate the limit automatically based on cluster capacity. An existing prometheusK8s section in the ConfigMap takes precedence over this setting.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.config.v1alpha1.BodySizeEnforcement"
+        },
         "collectionProfile": {
           "description": "collectionProfile defines the metrics collection profile that Prometheus uses to collect metrics from the platform components. Supported values are `Full` or `Minimal`. In the `Full` profile (default), Prometheus collects all metrics that are exposed by the platform components. In the `Minimal` profile, Prometheus only collects metrics necessary for the default platform alerts, recording rules, telemetry and console dashboards. When omitted, this means no opinion and the platform is left to choose a reasonable default, which is subject to change over time. The default value is `Full`.",
           "type": "string"
-        },
-        "enforcedBodySizeLimitBytes": {
-          "description": "enforcedBodySizeLimitBytes enforces a body size limit (in bytes) for Prometheus scraped metrics. If a scraped target's body response is larger than the limit, the scrape will fail. This helps protect Prometheus from targets that return excessively large responses. The value is specified in bytes (e.g., 4194304 for 4MB, 1073741824 for 1GB). When omitted, the Cluster Monitoring Operator automatically calculates an appropriate limit based on cluster capacity. Set an explicit value to override the automatic calculation. Minimum value is 10240 (10kB). Maximum value is 1073741824 (1GB).",
-          "type": "integer",
-          "format": "int64"
         },
         "externalLabels": {
           "description": "externalLabels defines labels to be attached to time series and alerts when communicating with external systems such as federation, remote storage, and Alertmanager. These labels are not stored with metrics on disk; they are only added when data leaves Prometheus (e.g., during federation queries, remote write, or alert notifications). At least 1 label must be specified when set, with a maximum of 50 labels allowed. Each label key must be unique within this list. When omitted, no external labels are applied.",
@@ -31616,6 +31666,61 @@
         }
       }
     },
+    "com.github.openshift.api.operator.v1.CanaryNodePlacement": {
+      "description": "CanaryNodePlacement describes node placement configuration for the ingress canary daemonset pods.",
+      "type": "object",
+      "properties": {
+        "tolerations": {
+          "description": "tolerations is a list of tolerations that are applied to the ingress canary daemonset pods in addition to the tolerations the canary daemonset has by default. The default toleration for the node-role.kubernetes.io/infra taint is always preserved.\n\nEach toleration is plumbed directly to the Pod specification of the canary daemonset pods: it is applied unmodified to the pods' tolerations and has the same semantics as the corresponding fields of the Kubernetes core/v1 Toleration type.\n\nIf unset, the canary daemonset has only its default tolerations. When specified, the list must contain at least 1 toleration; to remove all additional tolerations, omit the entire spec.canary field rather than setting an empty list or leaving empty parent objects. Retain at least one other valid spec field, such as spec.gatewayAPI, because spec must not be empty.\n\nEach toleration has the following constraints:\n\n* operator is required and must be \"Exists\" or \"Equal\"; omitted and empty\n  operators, as well as \"Lt\" and \"Gt\", are rejected.\n* effect is required and must be \"NoSchedule\", \"PreferNoSchedule\", or\n  \"NoExecute\"; omitted and empty effects are rejected.\n* value must be empty when operator is \"Exists\". * key must be non-empty. A toleration with an empty key is rejected; in\n  particular, a toleration with an empty key and operator \"Exists\", which\n  tolerates all taints, is rejected.\n* key must be a qualified label key: a 1-63 character name consisting of\n  alphanumeric characters, '-', '_', or '.', beginning and ending with an\n  alphanumeric character, optionally preceded by a lowercase DNS subdomain\n  prefix of at most 253 characters and a '/'. The total limit is 317 characters.\n* value for \"Equal\" must be empty or a label value of at most 63 characters,\n  using the same characters and beginning/end constraints as the key name.\n* tolerationSeconds may be specified only when effect is \"NoExecute\".\n\nAt least 1 and no more than 32 tolerations may be specified.\n\nList order is preserved, but duplicate tolerations are rejected: two tolerations must not have the same key, operator, value, and effect, regardless of their tolerationSeconds. Two tolerations are duplicates only when they also agree on whether value is set; if both set value, the values must be equal. Overlapping tolerations (for example, the same key with a different effect) are allowed. For NoExecute, omitted tolerationSeconds means tolerating indefinitely; finite values are preserved, including zero and negative values.\n\nSee https://kubernetes.io/docs/concepts/configuration/taint-and-toleration/",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.operator.v1.CanaryToleration"
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      }
+    },
+    "com.github.openshift.api.operator.v1.CanaryToleration": {
+      "description": "CanaryToleration describes a toleration added to the ingress canary daemonset.\n\nA CanaryToleration is plumbed directly to the Pod specification of the canary daemonset pods and corresponds to a Kubernetes core/v1 Toleration. Its fields have the same semantics as their core/v1 Toleration counterparts, with the validation constraints documented on each field.",
+      "type": "object",
+      "required": [
+        "key",
+        "operator",
+        "effect"
+      ],
+      "properties": {
+        "effect": {
+          "description": "effect is required and specifies the taint effect to match. Only NoSchedule, PreferNoSchedule, and NoExecute are allowed; omitted or empty effects are rejected. NoSchedule prevents scheduling, PreferNoSchedule expresses a scheduling preference, and NoExecute also evicts pods that do not tolerate it.\n\nPossible enum values:\n - `\"NoExecute\"` prevents scheduling and evicts running pods that do not tolerate the taint.\n - `\"NoSchedule\"` prevents scheduling of pods that do not tolerate the taint.\n - `\"PreferNoSchedule\"` expresses a scheduling preference against scheduling pods that do not tolerate the taint.",
+          "type": "string",
+          "enum": [
+            "NoExecute",
+            "NoSchedule",
+            "PreferNoSchedule"
+          ]
+        },
+        "key": {
+          "description": "key is required and identifies the taint to tolerate. It must be a qualified label key of 1-317 characters: an alphanumeric-bounded name of 1-63 characters using alphanumerics, '-', '_', or '.', optionally preceded by a lowercase DNS subdomain prefix of at most 253 characters and a '/'.",
+          "type": "string"
+        },
+        "operator": {
+          "description": "operator is required and specifies how the taint value is matched. Equal matches the specified value; Exists matches any value and requires value to be empty or omitted. Only Equal and Exists are allowed; omitted or empty operators are rejected.\n\nPossible enum values:\n - `\"Equal\"` matches taints whose value equals the toleration's value.\n - `\"Exists\"` matches all taints that have the toleration's key, regardless of the taint's value.",
+          "type": "string",
+          "enum": [
+            "Equal",
+            "Exists"
+          ]
+        },
+        "tolerationSeconds": {
+          "description": "tolerationSeconds is optional and may be set only for effect NoExecute. When omitted, the taint is tolerated indefinitely. When specified, this is the duration in seconds for which the taint is tolerated. Zero and negative values are preserved by the API and treated as zero by Kubernetes.",
+          "type": "integer",
+          "format": "int64"
+        },
+        "value": {
+          "description": "value is optional; when omitted, no value is matched. For Equal, it must be a non-empty label value of at most 63 characters, consisting of alphanumerics, '-', '_', or '.', beginning and ending with an alphanumeric character. The empty string is not allowed: omit value instead, as there is no semantic difference between the two. For Exists, it must be omitted.",
+          "type": "string"
+        }
+      }
+    },
     "com.github.openshift.api.operator.v1.Capability": {
       "description": "Capabilities contains set of UI capabilities and their state in the console UI.",
       "type": "object",
@@ -33917,6 +34022,17 @@
         }
       }
     },
+    "com.github.openshift.api.operator.v1.IngressCanary": {
+      "description": "IngressCanary holds configuration for the ingress canary daemonset.",
+      "type": "object",
+      "properties": {
+        "nodePlacement": {
+          "description": "nodePlacement enables explicit control over the scheduling of the ingress canary daemonset pods.\n\nnodePlacement is optional. To leave the canary daemonset with its default scheduling configuration, which tolerates the node-role.kubernetes.io/infra taint, omit the parent canary field entirely: because canary requires at least one field, nodePlacement can only be absent when canary itself is absent. When specified, nodePlacement must set at least one of its fields; an empty object is rejected.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.operator.v1.CanaryNodePlacement"
+        }
+      }
+    },
     "com.github.openshift.api.operator.v1.IngressController": {
       "description": "IngressController describes a managed ingress controller for the cluster. The controller can service OpenShift Route and Kubernetes Ingress resources.\n\nWhen an IngressController is created, a new ingress controller deployment is created to allow external traffic to reach the services that expose Ingress or Route resources. Updating this resource may lead to disruption for public facing network connections as a new ingress controller revision may be rolled out.\n\nhttps://kubernetes.io/docs/concepts/services-networking/ingress-controllers\n\nWhenever possible, sensible defaults for the platform are used. See each field for more details.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
       "type": "object",
@@ -34059,6 +34175,27 @@
             "$ref": "#/definitions/com.github.openshift.api.operator.v1.IngressControllerCaptureHTTPHeader"
           },
           "x-kubernetes-list-type": "atomic"
+        }
+      }
+    },
+    "com.github.openshift.api.operator.v1.IngressControllerContainerResource": {
+      "description": "IngressControllerContainerResource defines an override for one resource.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "limit": {
+          "description": "limit optionally sets the maximum amount of this resource per replica.\n\nWARNING: setting a limit on a cluster component such as the router is discouraged, the platform does not validate it against what the container needs, and the cluster administrator accepts responsibility for any unavailability it causes; the platform default of no limit, described on spec.resources, is the supported configuration. A CPU limit that the container exceeds is enforced by throttling, which appears as latency spikes, timeouts and 5xx responses under bursty traffic. A memory limit below the working set of the container causes it to be OOMKilled and restarted, and while a container that serves traffic is restarting, the routes handled by that replica are unavailable; with a single replica that is an ingress outage. Because a limit-only entry also becomes the request, a limit that the nodes cannot satisfy leaves the pods Pending. The platform never re-evaluates the limit, so a value that works today can start causing these failures as route count, configuration size or traffic grows.\n\nIt must be a valid, positive, non-zero quantity of 1 to 20 characters and must not be less than request. Extended resource values must be whole numbers; hugepage values must be whole multiples of the page size. For extended resources and hugepages, an explicit request must equal limit. When request is omitted, the operator uses limit as the effective request, without defaulting the API field. When limit is omitted, the platform default applies (currently no limit), unless a LimitRange in the router namespace applies one.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
+        },
+        "name": {
+          "description": "name is required and identifies cpu, memory, ephemeral-storage, hugepages-<size>, or a domain-qualified extended resource such as example.com/device. It must be a Kubernetes qualified name of 1 to 253 characters: an optional lowercase DNS subdomain and slash followed by an alphanumeric name of at most 63 characters, with '-', '_' and '.' allowed internally. Extended resource domains must not be kubernetes.io or its subdomains, and names must not start with 'requests.'. Hugepage sizes must be valid quantities of 1 to 20 characters representing a positive, whole number of bytes.",
+          "type": "string"
+        },
+        "request": {
+          "description": "request optionally sets the minimum amount of this resource per replica.\n\nWARNING: the platform does not validate this value against what the container needs, and setting it too low or too high can break ingress. A request below what the container needs causes CPU throttling and makes the pod more likely to be evicted when its node runs short of memory; users see slow route updates, added latency, timeouts and 5xx responses. A request that the nodes cannot satisfy leaves ingress pods Pending, and a rolling update can then stall with fewer replicas than desired. A request is static: the platform never adjusts it as route count, configuration size or traffic grows. Issues caused by an inappropriate value are not supported, and the cluster administrator is responsible for choosing it; the platform default described on spec.resources is the supported configuration.\n\nIt must be a valid, positive, non-zero quantity of 1 to 20 characters and must not exceed limit. Extended resources and hugepages require an equal limit; extended resource values must be whole numbers, and hugepage values must be whole multiples of the page size. When omitted with a limit, the operator uses that limit as the effective request, without defaulting this API field. When there is no entry for a resource, the platform default request applies.",
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.api.resource.Quantity"
         }
       }
     },
@@ -34216,6 +34353,34 @@
         }
       }
     },
+    "com.github.openshift.api.operator.v1.IngressControllerResources": {
+      "description": "IngressControllerResources configures per-replica resources for ingress containers.",
+      "type": "object",
+      "properties": {
+        "haproxy": {
+          "description": "haproxy optionally configures resources for the proxy that handles ingress traffic. It runs as a restartable init sidecar in the router pod. When specified, it must be a list of 1 to 8 resource overrides with unique names. Removing an entry restores the platform default for that resource. When omitted, the platform applies its default for the haproxy container, as described on the spec.resources field.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.operator.v1.IngressControllerContainerResource"
+          },
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "router": {
+          "description": "router optionally configures resources for the controller that watches routes and generates HAProxy configuration. When specified, it must be a list of 1 to 8 resource overrides with unique names. Removing an entry restores the platform default for that resource. When omitted, the platform applies its default for the router container, as described on the spec.resources field.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.operator.v1.IngressControllerContainerResource"
+          },
+          "x-kubernetes-list-map-keys": [
+            "name"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      }
+    },
     "com.github.openshift.api.operator.v1.IngressControllerSetHTTPHeader": {
       "description": "IngressControllerSetHTTPHeader defines the value which needs to be set on an HTTP header.",
       "type": "object",
@@ -34299,6 +34464,11 @@
           "description": "replicas is the desired number of ingress controller replicas. If unset, the default depends on the value of the defaultPlacement field in the cluster config.openshift.io/v1/ingresses status.\n\nThe value of replicas is set based on the value of a chosen field in the Infrastructure CR. If defaultPlacement is set to ControlPlane, the chosen field will be controlPlaneTopology. If it is set to Workers the chosen field will be infrastructureTopology. Replicas will then be set to 1 or 2 based whether the chosen field's value is SingleReplica or HighlyAvailable, respectively.\n\nThese defaults are subject to change.",
           "type": "integer",
           "format": "int32"
+        },
+        "resources": {
+          "description": "resources optionally configures per-replica resources for the router and haproxy containers independently. At least one container must be configured. When omitted, the platform is left to choose reasonable defaults, which are subject to change over time. The current defaults are requests of 25m CPU and 64Mi memory for router, requests of 100m CPU and 256Mi memory for haproxy, and no limits for either container.\n\nThe values set here are not validated against what the workload needs; setting them too low or too high can make the router unavailable, and Red Hat does not support issues caused by such values. See the request and limit fields for the specific risks of each. The cluster administrator is responsible for choosing appropriate values.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.operator.v1.IngressControllerResources"
         },
         "routeAdmission": {
           "description": "routeAdmission defines a policy for handling new route claims (for example, to allow or deny claims across namespaces).\n\nIf empty, defaults will be applied. See specific routeAdmission fields for details about their defaults.",
@@ -34488,6 +34658,11 @@
       "description": "IngressSpec is the specification of the desired behavior of the Ingress Operator.",
       "type": "object",
       "properties": {
+        "canary": {
+          "description": "canary holds configuration for the ingress canary daemonset (the ingress-canary DaemonSet in the openshift-ingress-canary namespace).\n\ncanary is optional. When omitted, the ingress canary daemonset keeps its default configuration. When specified, canary must set at least one of its fields; an empty object is rejected.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.operator.v1.IngressCanary"
+        },
         "gatewayAPI": {
           "description": "gatewayAPI holds configuration for Gateway API integration, including how the ingress operator manages Gateway API CRDs, the OpenShift Gateway API implementation, and its Gateway API controllers.",
           "default": {},
@@ -41367,6 +41542,832 @@
           "description": "authorizeTokenMaxAgeSeconds defines the maximum age of authorize tokens",
           "type": "integer",
           "format": "int32"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundle": {
+      "description": "CABundle represents a snapshot of signing certificate references resolved from a CABundleDefinition. Its references identify concrete SigningCertificate objects, including those resolved transitively through other CABundleDefinitions. It can also include user-defined CA certificates from ConfigMaps.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard object's metadata. the name will always be CABundleDefinition.name-<.status.nextOrdinal>",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "spec is the required desired configuration of the certificate authority bundle. spec is immutable.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleSpec"
+        },
+        "status": {
+          "description": "status is the observed state of the certificate authority bundle. It is optional and, when omitted, no state has been observed yet.",
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleStatus"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleCertificateSource": {
+      "description": "CABundleCertificateSource is a discriminated union declaring one upstream trust input coalesced into the CABundle's backing ConfigMap. Each member is required when the discriminator type selects it, and forbidden otherwise.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "caBundle": {
+          "description": "caBundle references a nested, aggregated CABundle whose contents are coalesced into this bundle. Required when type is \"CABundle\", and forbidden otherwise.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleReference"
+        },
+        "configMap": {
+          "description": "configMap references a raw ConfigMap holding unmanaged, user-supplied CA material that is coalesced into this bundle. Required when type is \"ConfigMap\", and forbidden otherwise.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.ConfigMapReference"
+        },
+        "signingCertificate": {
+          "description": "signingCertificate references the upstream SigningCertificate whose live certificate is coalesced into this bundle. Required when type is \"SigningCertificate\", and forbidden otherwise.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateReference"
+        },
+        "type": {
+          "description": "type selects which upstream source kind this entry declares, and with it which member of this union must carry the reference. Valid values are \"SigningCertificate\", \"CABundle\" and \"ConfigMap\". When set to \"SigningCertificate\", the snapshot of the SigningCertificate named by the signingCertificate member is included into the bundle. When set to \"CABundle\", the contents of the nested CABundle named by the caBundle member are coalesced into the bundle, enabling aggregator chains. When set to \"ConfigMap\", the unmanaged, user-supplied CA material in the raw ConfigMap named by the configMap member (for example user-ca-bundle) is coalesced into the bundle. This field is required.",
+          "type": "string"
+        }
+      },
+      "x-kubernetes-unions": [
+        {
+          "discriminator": "type",
+          "fields-to-discriminateBy": {
+            "caBundle": "CABundle",
+            "configMap": "ConfigMap",
+            "signingCertificate": "SigningCertificate"
+          }
+        }
+      ]
+    },
+    "com.github.openshift.api.pki.v1.CABundleCertificateThumbprint": {
+      "type": "object",
+      "required": [
+        "thumbprint"
+      ],
+      "properties": {
+        "source": {
+          "description": "source is a reference to the canonical source of this certificate. source is optional. When omitted, we don't have a reference for where this thumbprint originated from.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleCertificateSource"
+        },
+        "thumbprint": {
+          "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded certificate. Must be exactly 64 characters drawn from 0-9 and a-f. thumbprint is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleDefinition": {
+      "description": "CABundleDefinition defines a certificate authority bundle assembled from signing certificate definitions and other certificate authority bundle definitions. Controllers resolve these references transitively and snapshot the resulting SigningCert references into a CABundle.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard object's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "spec is the required desired configuration of the certificate authority bundle definition.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleDefinitionSpec"
+        },
+        "status": {
+          "description": "status is the observed state of the certificate authority bundle definition. It is optional and, when omitted, no state has been observed yet.",
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleDefinitionStatus"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleDefinitionList": {
+      "description": "CABundleDefinitionList is a collection of certificate authority bundle definitions.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "description": "items contains the certificate authority bundle definitions in the list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleDefinition"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard list's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleDefinitionReference": {
+      "description": "CABundleDefinitionReference references a nested, aggregated CABundleDefinition coalesced into a CABundle.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "name is the metadata.name of the nested CABundleDefinition. Must be between 1 and 253 characters and a lowercase RFC 1123 subdomain: alphanumeric characters, '-' or '.', starting and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleDefinitionSource": {
+      "description": "CABundleDefinitionSource is a discriminated union declaring one upstream trust input coalesced into the CABundle's backing ConfigMap. Each member is required when the discriminator type selects it, and forbidden otherwise.",
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "caBundleDefinition": {
+          "description": "caBundleDefinition references a nested, aggregated CABundleDefinition whose contents are coalesced into this bundle. Required when type is \"CABundleDefinition\", and forbidden otherwise.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleDefinitionReference"
+        },
+        "configMap": {
+          "description": "configMap references a raw ConfigMap holding unmanaged, user-supplied CA material that is coalesced into this bundle. Required when type is \"ConfigMap\", and forbidden otherwise.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.ConfigMapReference"
+        },
+        "signingCertificateDefinition": {
+          "description": "signingCertificateDefinition references the upstream SigningCertificateDefinition whose certificate is coalesced into this bundle. Required when type is \"SigningCertificateDefinition\", and forbidden otherwise.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateDefinitionReference"
+        },
+        "type": {
+          "description": "type selects which upstream source kind this entry declares, and with it which member of this union must carry the reference. Valid values are \"SigningCertificateDefinition\", \"CABundleDefinition\" and \"ConfigMap\". When set to \"SigningCertificateDefinition\", the live certificate of the SigningCertificateDefinition named by the signingCertificateDefinition member is coalesced into the bundle. When set to \"CABundleDefinition\", the contents of the nested CABundleDefinition named by the caBundleDefinition member are coalesced into the bundle, enabling aggregator chains. When set to \"ConfigMap\", the unmanaged, user-supplied CA material in the raw ConfigMap named by the configMap member (for example user-ca-bundle) is coalesced into the bundle. This field is required.",
+          "type": "string"
+        }
+      },
+      "x-kubernetes-unions": [
+        {
+          "discriminator": "type",
+          "fields-to-discriminateBy": {
+            "caBundleDefinition": "CABundleDefinition",
+            "configMap": "ConfigMap",
+            "signingCertificateDefinition": "SigningCertificateDefinition"
+          }
+        }
+      ]
+    },
+    "com.github.openshift.api.pki.v1.CABundleDefinitionSpec": {
+      "description": "CABundleDefinitionSpec defines the desired state of a certificate authority bundle definition.",
+      "type": "object",
+      "required": [
+        "configMap",
+        "sources"
+      ],
+      "properties": {
+        "configMap": {
+          "description": "configMap identifies the canonical backing ConfigMap holding the PEM-encoded CA certificate bundle. This field is required.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.ConfigMapReference"
+        },
+        "sources": {
+          "description": "sources explicitly declares the upstream trust inputs coalesced into spec.configMap: SigningCertificateDefinition resources, nested CABundleDefinition resources, and raw ConfigMaps holding unmanaged user-supplied CAs. Entries are replaced as a whole (the list is atomic; the canonical bundle digest is computed independently of entry order). When set, must have at least 1 entry and must not exceed 32 entries. This field is required.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleDefinitionSource"
+          },
+          "x-kubernetes-list-type": "atomic"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleDefinitionStatus": {
+      "description": "CABundleDefinitionStatus defines the observed state of a certificate authority bundle definition.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "conditions describe the current state of the certificate authority bundle definition. It is optional and, when omitted, no conditions have been reported. Each condition type may appear at most once. When specified, must set at least 1 condition and must not exceed 8 conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "nextCABundleOrdinal": {
+          "description": "nextCABundleOrdinal is the ordinal to use for the next certificate authority bundle. It is optional and defaults to zero when omitted. When specified, must be at least 1.",
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleList": {
+      "description": "CABundleList is a collection of certificate authority bundles.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "description": "items contains the certificate authority bundles in the list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundle"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard list's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleReference": {
+      "description": "CABundleReference references a nested, aggregated CABundle.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "name is the metadata.name of the nested CABundle. Must be between 1 and 253 characters and a lowercase RFC 1123 subdomain: alphanumeric characters, '-' or '.', starting and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleSpec": {
+      "description": "CABundleSpec defines the desired state of a certificate authority bundle.",
+      "type": "object",
+      "required": [
+        "caBundleDefinition"
+      ],
+      "properties": {
+        "caBundleDefinition": {
+          "description": "caBundleDefinition is the required reference to the CABundleDefinition that defines this ca bundle in the cluster.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleDefinitionReference"
+        },
+        "certificateThumbprints": {
+          "description": "certificateThumbprints is the set of thumbprints and, optionally, their source that are present within this CA bundle. When set, must have at least 1 entry and must not exceed 64 entries. certificateThumbprints is optional. When omitted, there are not certificates in the bundle.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.CABundleCertificateThumbprint"
+          },
+          "x-kubernetes-list-type": "atomic"
+        },
+        "thumbprint": {
+          "description": "thumbprint is the canonical lowercase hexadecimal SHA-256 digest of the bundle: the individual lowercase hexadecimal SHA-256 DER certificate thumbprints are deduplicated, sorted lexicographically, joined with \"\\n\", and hashed again. This makes the digest insensitive to certificate order and duplicates within the bundle. Must be exactly 64 characters drawn from 0-9 and a-f. When omitted, the CABundle has no thumbprint (i.e no contents).",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.CABundleStatus": {
+      "description": "CABundleStatus defines the observed state of a certificate authority bundle.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "conditions describe the current state of the certificate authority bundle. It is optional and, when omitted, no conditions have been reported. Each condition type may appear at most once. When specified, must set at least 1 condition and must not exceed 8 conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.ConfigMapReference": {
+      "description": "ConfigMapReference identifies a ConfigMap by its namespace and name.",
+      "type": "object",
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "name is the metadata.name of the upstream ConfigMap holding the user-supplied CA material (for example user-ca-bundle). Must be between 1 and 253 characters and a lowercase RFC 1123 subdomain: alphanumeric characters, '-' or '.', starting and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        },
+        "namespace": {
+          "description": "namespace is the metadata.namespace of the upstream ConfigMap. When set, must be between 1 and 63 characters and a lowercase RFC 1123 label: lowercase alphanumeric characters or '-', starting with an alphabetic character and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.IssuerThumbprint": {
+      "description": "IssuerThumbprint is a representation of a signing certificate thumbprint with an optional reference linking the thumbprint to an observed instance of a SigningCertificate.",
+      "type": "object",
+      "required": [
+        "thumbprint"
+      ],
+      "properties": {
+        "signingCertificate": {
+          "description": "signingCertificate is a reference to the SigningCertificate that issued the certificate. signingCertificate is optional, and when omitted means that we do not know where the signing certificate that issued the certificate originated from.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateReference"
+        },
+        "thumbprint": {
+          "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded signing certificate. Must be exactly 64 characters drawn from 0-9 and a-f. thumbprint is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificate": {
+      "description": "LeafCertificate represents an instance of a leaf certificate.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard object's metadata. the name will always be LeafCertificateDefinition.name-<.status.nextOrdinal",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "spec is the required desired configuration of the certificate. spec is immutable.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.LeafCertificateSpec"
+        },
+        "status": {
+          "description": "status is the observed state of the certificate. It is optional and, when omitted, no state has been observed yet.",
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.LeafCertificateStatus"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateDefinition": {
+      "description": "LeafCertificateDefinition defines a leaf certificate, the secret for it to be written to, and the SigningCertificateDefinition that is expected to issue (sign) it.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard object's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "spec is the required desired configuration of the leaf certification definition",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.LeafCertificateDefinitionSpec"
+        },
+        "status": {
+          "description": "status is the observed state of the leaf certificate definition. It is optional and, when omitted, no state has been observed yet.",
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.LeafCertificateDefinitionStatus"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateDefinitionList": {
+      "description": "LeafCertificateDefinitionList is a collection of leaf certificate definitions.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "description": "items contains the leaf certificate definitions in the list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.LeafCertificateDefinition"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard list's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateDefinitionReference": {
+      "description": "LeafCertificateDefinitionReference identifies a LeafCertificateDefinition by name.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "name is the metadata.name of the LeafCertificateDefinition that this references. Must be between 1 and 253 characters and a lowercase RFC 1123 subdomain: alphanumeric characters, '-' or '.', starting and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateDefinitionSpec": {
+      "description": "LeafCertificateDefinitionSpec defines the desired state of a leaf certificate definition.",
+      "type": "object",
+      "required": [
+        "signingCertificateDefinition",
+        "secret"
+      ],
+      "properties": {
+        "secret": {
+          "description": "secret identifies the canonical backing Secret holding this leaf certificate. This field is required.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SecretReference"
+        },
+        "signingCertificateDefinition": {
+          "description": "signingCertificateDefinition references the canonical SigningCertificateDefinition that issues the desired leaf certificate. This field is required.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateDefinitionReference"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateDefinitionStatus": {
+      "description": "LeafCertificateDefinitionStatus defines the observed state of a leaf certificate definition.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "conditions describe the current state of the leaf certificate definition. It is optional and, when omitted, no conditions have been reported. Each condition type may appear at most once. When specified, must set at least 1 condition and must not exceed 8 conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "nextLeafCertificateOrdinal": {
+          "description": "nextLeafCertificateOrdinal is the ordinal to use for the next leaf certificate. It is optional and defaults to zero when omitted. When specified, must be at least 1.",
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateList": {
+      "description": "LeafCertificateList is a collection of leaf certificates.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "description": "items contains the leaf certificates in the list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.LeafCertificate"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard list's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateSpec": {
+      "description": "LeafCertificateSpec defines the desired state of a certificate.",
+      "type": "object",
+      "required": [
+        "leafCertificateDefinition"
+      ],
+      "properties": {
+        "algorithm": {
+          "description": "algorithm specifies the desired algorithm for the certificate. It is optional. When omitted, no algorithm is specified. When set, must not be empty and must not exceed 256 characters in length.",
+          "type": "string"
+        },
+        "issuer": {
+          "description": "issuer is reference to the signing certificate that issued this leaf certificate. issuer is optional. When omitted, we could not determine the issuer for this leaf certificate.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.IssuerThumbprint"
+        },
+        "leafCertificateDefinition": {
+          "description": "leafCertificateDefinition is the required reference to the LeafCertificateDefinition that defines this leaf certificate in the cluster.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.LeafCertificateDefinitionReference"
+        },
+        "thumbprint": {
+          "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded certificate. Must be exactly 64 characters drawn from 0-9 and a-f. When omitted, there is no certificate in the backing Secret.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.LeafCertificateStatus": {
+      "description": "LeafCertificateStatus defines the observed state of a certificate.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "conditions describe the current state of the certificate. It is optional and, when omitted, no conditions have been reported. Each condition type may appear at most once. When specified, must set at least 1 condition and must not exceed 8 conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SecretReference": {
+      "description": "SecretReference identifies a Secret by its namespace and name.",
+      "type": "object",
+      "required": [
+        "namespace",
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "name is the metadata.name of the Secret holding the certificate in its \"tls.crt\" key. Must be between 1 and 253 characters and a lowercase RFC 1123 subdomain: alphanumeric characters, '-' or '.', starting and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        },
+        "namespace": {
+          "description": "namespace is the metadata.namespace of the upstream Secret. When set, must be between 1 and 63 characters and a lowercase RFC 1123 label: lowercase alphanumeric characters or '-', starting with an alphabetic character and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificate": {
+      "description": "SigningCertificate represents a signing certificate, and the secret for it to be written to.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard object's metadata. the name will always be SigningCertificateDefinition.name-<SigningCertificateDefinition.status.nextSigningCertificateOrdinal>",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "spec is the required desired configuration of the signing certificate.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateSpec"
+        },
+        "status": {
+          "description": "status is the observed state of the signing certificate. It is optional and, when omitted, no state has been observed yet.",
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateStatus"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateDefinition": {
+      "description": "SigningCertificateDefinition represents a signing certificate definition.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "spec"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard object's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ObjectMeta"
+        },
+        "spec": {
+          "description": "spec is the required desired configuration of the signing certificate definition.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateDefinitionSpec"
+        },
+        "status": {
+          "description": "status is the observed state of the signing certificate definition. It is optional and, when omitted, no state has been observed yet.",
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateDefinitionStatus"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateDefinitionList": {
+      "description": "SigningCertDefinitionList is a collection of signing certificate definitions.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "description": "items contains the signing certificate definitions in the list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateDefinition"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard list's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateDefinitionReference": {
+      "description": "SigningCertificateDefinitionReference references an upstream SigningCertificateDefinition coalesced into a CABundle.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "name is the metadata.name of the upstream SigningCertificateDefinition. Must be between 1 and 253 characters and a lowercase RFC 1123 subdomain: alphanumeric characters, '-' or '.', starting and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateDefinitionSpec": {
+      "description": "SigningCertificateDefinitionSpec defines the desired state of a signing certificate definition.",
+      "type": "object",
+      "required": [
+        "secret"
+      ],
+      "properties": {
+        "secret": {
+          "description": "secret is the required reference to the Secret containing the signing certificate. Both its name and namespace are required.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SecretReference"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateDefinitionStatus": {
+      "description": "SigningCertificateDefinitionStatus defines the observed state of a signing certificate definition.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "conditions describe the current state of the signing certificate definition. It is optional and, when omitted, no conditions have been reported. Each condition type may appear at most once. When specified, must set at least 1 condition and must not exceed 8 conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
+        },
+        "nextSigningCertificateOrdinal": {
+          "description": "nextSigningCertificateOrdinal is the ordinal to use for the next signing certificate. It is optional and defaults to zero when omitted. When specified, must be at least 1.",
+          "type": "integer",
+          "format": "int64"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateList": {
+      "description": "SigningCertificateList is a collection of signing certificates.\n\nCompatibility level 1: Stable within a major release for a minimum of 12 months or 3 minor releases (whichever is longer).",
+      "type": "object",
+      "required": [
+        "items"
+      ],
+      "properties": {
+        "apiVersion": {
+          "description": "APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources",
+          "type": "string"
+        },
+        "items": {
+          "description": "items contains the signing certificates in the list.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificate"
+          }
+        },
+        "kind": {
+          "description": "Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds",
+          "type": "string"
+        },
+        "metadata": {
+          "description": "metadata is the standard list's metadata.",
+          "default": {},
+          "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.ListMeta"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateReference": {
+      "description": "SigningCertificateReference references an upstream SigningCertificate.",
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "description": "name is the metadata.name of the upstream SigningCertificate. Must be between 1 and 253 characters and a lowercase RFC 1123 subdomain: alphanumeric characters, '-' or '.', starting and ending with an alphanumeric character. This field is required.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateSpec": {
+      "description": "SigningCertificateSpec defines the desired state of a signing certificate.",
+      "type": "object",
+      "required": [
+        "signingCertificateDefinition"
+      ],
+      "properties": {
+        "algorithm": {
+          "description": "algorithm specifies the desired algorithm for the signing certificate. It is optional. When omitted, no algorithm is specified. When set, must not be empty and must not exceed 256 characters in length.",
+          "type": "string"
+        },
+        "issuer": {
+          "description": "issuer is reference to the signing certificate that issued this signing certificate. issuer is optional. When omitted, this signing certificate is a self-signed signing certificate. When present, this signing certificate is an intermediate signing certificate.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.IssuerThumbprint"
+        },
+        "signingCertificateDefinition": {
+          "description": "signingCertificateDefinition is the required reference to the SigningCertDefinition that defines this signing certificate in the cluster.",
+          "default": {},
+          "$ref": "#/definitions/com.github.openshift.api.pki.v1.SigningCertificateDefinitionReference"
+        },
+        "thumbprint": {
+          "description": "thumbprint is the lowercase hexadecimal SHA-256 digest of the DER-encoded certificate. Must be exactly 64 characters drawn from 0-9 and a-f. When omitted, there is no certificate in the backing Secret.",
+          "type": "string"
+        }
+      }
+    },
+    "com.github.openshift.api.pki.v1.SigningCertificateStatus": {
+      "description": "SigningCertStatus defines the observed state of a signing certificate.",
+      "type": "object",
+      "properties": {
+        "conditions": {
+          "description": "conditions describe the current state of the signing certificate. It is optional and, when omitted, no conditions have been reported. Each condition type may appear at most once. When specified, must set at least 1 condition and must not exceed 8 conditions.",
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/io.k8s.apimachinery.pkg.apis.meta.v1.Condition"
+          },
+          "x-kubernetes-list-map-keys": [
+            "type"
+          ],
+          "x-kubernetes-list-type": "map"
         }
       }
     },

@@ -80,7 +80,7 @@ github.com/modern-go/reflect2
 # github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
 ## explicit
 github.com/munnerz/goautoneg
-# github.com/openshift/api v0.0.0-20261115175812-954ae9d7f532
+# github.com/openshift/api v0.0.0-20261212112708-0310bd2fdb3b
 ## explicit; go 1.26.0
 github.com/openshift/api
 github.com/openshift/api/apiextensions
@@ -148,6 +148,8 @@ github.com/openshift/api/operatoringress/v1
 github.com/openshift/api/osin
 github.com/openshift/api/osin/v1
 github.com/openshift/api/pkg/serialization
+github.com/openshift/api/pki
+github.com/openshift/api/pki/v1
 github.com/openshift/api/project
 github.com/openshift/api/project/v1
 github.com/openshift/api/quota
