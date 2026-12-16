@@ -27,6 +27,7 @@ type CABundleDefinitionInterface interface {
 	// Add a +genclient:noStatus comment above the type to avoid generating UpdateStatus().
 	UpdateStatus(ctx context.Context, cABundleDefinition *pkiv1.CABundleDefinition, opts metav1.UpdateOptions) (*pkiv1.CABundleDefinition, error)
 	Delete(ctx context.Context, name string, opts metav1.DeleteOptions) error
+	DeleteWithResult(ctx context.Context, name string, opts metav1.DeleteOptions) (metav1.APIResult, error)
 	DeleteCollection(ctx context.Context, opts metav1.DeleteOptions, listOpts metav1.ListOptions) error
 	Get(ctx context.Context, name string, opts metav1.GetOptions) (*pkiv1.CABundleDefinition, error)
 	List(ctx context.Context, opts metav1.ListOptions) (*pkiv1.CABundleDefinitionList, error)
