@@ -8,17 +8,17 @@ import (
 
 // Interface provides access to all the informers in this group version.
 type Interface interface {
-	// CABundles returns a CABundleInformer.
+	// CABundles returns a TypedCABundleInformer.
 	CABundles() TypedCABundleInformer
-	// CABundleDefinitions returns a CABundleDefinitionInformer.
+	// CABundleDefinitions returns a TypedCABundleDefinitionInformer.
 	CABundleDefinitions() TypedCABundleDefinitionInformer
-	// LeafCertificates returns a LeafCertificateInformer.
+	// LeafCertificates returns a TypedLeafCertificateInformer.
 	LeafCertificates() TypedLeafCertificateInformer
-	// LeafCertificateDefinitions returns a LeafCertificateDefinitionInformer.
+	// LeafCertificateDefinitions returns a TypedLeafCertificateDefinitionInformer.
 	LeafCertificateDefinitions() TypedLeafCertificateDefinitionInformer
-	// SigningCertificates returns a SigningCertificateInformer.
+	// SigningCertificates returns a TypedSigningCertificateInformer.
 	SigningCertificates() TypedSigningCertificateInformer
-	// SigningCertificateDefinitions returns a SigningCertificateDefinitionInformer.
+	// SigningCertificateDefinitions returns a TypedSigningCertificateDefinitionInformer.
 	SigningCertificateDefinitions() TypedSigningCertificateDefinitionInformer
 }
 
