@@ -80,7 +80,7 @@ github.com/modern-go/reflect2
 # github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822
 ## explicit
 github.com/munnerz/goautoneg
-# github.com/openshift/api v0.0.0-20261212112708-0310bd2fdb3b
+# github.com/openshift/api v0.0.0-20261212112708-0310bd2fdb3b => github.com/Chandan9112/api v0.0.0-20261216062726-0edc070f9dff
 ## explicit; go 1.26.0
 github.com/openshift/api
 github.com/openshift/api/apiextensions
@@ -568,3 +568,4 @@ sigs.k8s.io/structured-merge-diff/v6/value
 # sigs.k8s.io/yaml v1.6.0
 ## explicit; go 1.22
 sigs.k8s.io/yaml
+# github.com/openshift/api => github.com/Chandan9112/api v0.0.0-20261216062726-0edc070f9dff
