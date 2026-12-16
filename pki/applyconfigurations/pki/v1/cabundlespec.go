@@ -5,7 +5,7 @@ package v1
 // CABundleSpecApplyConfiguration represents a declarative configuration of the CABundleSpec type for use
 // with apply.
 //
-// CABundleSpec defines the desired state of a certificate authority bundle.
+// CABundleSpec defines the observed state of a certificate authority bundle.
 type CABundleSpecApplyConfiguration struct {
 	// caBundleDefinition is the required reference to the CABundleDefinition
 	// that defines this ca bundle in the cluster.

@@ -5,12 +5,12 @@ package v1
 // LeafCertificateSpecApplyConfiguration represents a declarative configuration of the LeafCertificateSpec type for use
 // with apply.
 //
-// LeafCertificateSpec defines the desired state of a certificate.
+// LeafCertificateSpec defines the observed state of a certificate.
 type LeafCertificateSpecApplyConfiguration struct {
 	// leafCertificateDefinition is the required reference to the LeafCertificateDefinition
 	// that defines this leaf certificate in the cluster.
 	LeafCertificateDefinition *LeafCertificateDefinitionReferenceApplyConfiguration `json:"leafCertificateDefinition,omitempty"`
-	// algorithm specifies the desired algorithm for the certificate.
+	// algorithm specifies the observed algorithm for the certificate.
 	// It is optional. When omitted, no algorithm is specified.
 	// When set, must not be empty and must not exceed 256 characters in length.
 	Algorithm *string `json:"algorithm,omitempty"`

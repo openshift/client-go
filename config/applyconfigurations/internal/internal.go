@@ -5571,9 +5571,6 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         namedType: com.github.openshift.api.config.v1alpha1.RelabelActionConfig
       default: {}
-    - name: name
-      type:
-        scalar: string
     - name: regex
       type:
         scalar: string
@@ -5669,9 +5666,7 @@ var schemaYAML = typed.YAMLObject(`types:
         list:
           elementType:
             namedType: com.github.openshift.api.config.v1alpha1.RelabelConfig
-          elementRelationship: associative
-          keys:
-          - name
+          elementRelationship: atomic
 - name: com.github.openshift.api.config.v1alpha1.ReplaceActionConfig
   map:
     fields:
