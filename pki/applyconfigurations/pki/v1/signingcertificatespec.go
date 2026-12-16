@@ -5,12 +5,12 @@ package v1
 // SigningCertificateSpecApplyConfiguration represents a declarative configuration of the SigningCertificateSpec type for use
 // with apply.
 //
-// SigningCertificateSpec defines the desired state of a signing certificate.
+// SigningCertificateSpec defines the observed state of a signing certificate.
 type SigningCertificateSpecApplyConfiguration struct {
 	// signingCertificateDefinition is the required reference to the SigningCertDefinition
 	// that defines this signing certificate in the cluster.
 	SigningCertificateDefinition *SigningCertificateDefinitionReferenceApplyConfiguration `json:"signingCertificateDefinition,omitempty"`
-	// algorithm specifies the desired algorithm for the signing certificate.
+	// algorithm specifies the observed algorithm for the signing certificate.
 	// It is optional. When omitted, no algorithm is specified.
 	// When set, must not be empty and must not exceed 256 characters in length.
 	Algorithm *string `json:"algorithm,omitempty"`
