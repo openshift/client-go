@@ -69,9 +69,12 @@ var schemaYAML = typed.YAMLObject(`types:
 - name: com.github.openshift.api.pki.v1.CABundleCertificateThumbprint
   map:
     fields:
-    - name: source
+    - name: references
       type:
-        namedType: com.github.openshift.api.pki.v1.CABundleCertificateSource
+        list:
+          elementType:
+            namedType: com.github.openshift.api.pki.v1.CABundleCertificateSource
+          elementRelationship: atomic
     - name: thumbprint
       type:
         scalar: string
@@ -166,7 +169,7 @@ var schemaYAML = typed.YAMLObject(`types:
       type:
         list:
           elementType:
-            namedType: com.github.openshift.api.pki.v1.CABundleCertificateThumbprint
+            scalar: string
           elementRelationship: atomic
     - name: thumbprint
       type:
@@ -182,6 +185,14 @@ var schemaYAML = typed.YAMLObject(`types:
           elementRelationship: associative
           keys:
           - type
+    - name: sources
+      type:
+        list:
+          elementType:
+            namedType: com.github.openshift.api.pki.v1.CABundleCertificateThumbprint
+          elementRelationship: associative
+          keys:
+          - thumbprint
 - name: com.github.openshift.api.pki.v1.ConfigMapReference
   map:
     fields:
@@ -273,9 +284,6 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: algorithm
       type:
         scalar: string
-    - name: issuer
-      type:
-        namedType: com.github.openshift.api.pki.v1.IssuerThumbprint
     - name: leafCertificateDefinition
       type:
         namedType: com.github.openshift.api.pki.v1.LeafCertificateDefinitionReference
@@ -293,6 +301,9 @@ var schemaYAML = typed.YAMLObject(`types:
           elementRelationship: associative
           keys:
           - type
+    - name: issuer
+      type:
+        namedType: com.github.openshift.api.pki.v1.IssuerThumbprint
 - name: com.github.openshift.api.pki.v1.SecretReference
   map:
     fields:
@@ -349,6 +360,9 @@ var schemaYAML = typed.YAMLObject(`types:
 - name: com.github.openshift.api.pki.v1.SigningCertificateDefinitionSpec
   map:
     fields:
+    - name: issuer
+      type:
+        namedType: com.github.openshift.api.pki.v1.SigningCertificateDefinitionReference
     - name: secret
       type:
         namedType: com.github.openshift.api.pki.v1.SecretReference
@@ -378,9 +392,6 @@ var schemaYAML = typed.YAMLObject(`types:
     - name: algorithm
       type:
         scalar: string
-    - name: issuer
-      type:
-        namedType: com.github.openshift.api.pki.v1.IssuerThumbprint
     - name: signingCertificateDefinition
       type:
         namedType: com.github.openshift.api.pki.v1.SigningCertificateDefinitionReference
@@ -398,6 +409,9 @@ var schemaYAML = typed.YAMLObject(`types:
           elementRelationship: associative
           keys:
           - type
+    - name: issuer
+      type:
+        namedType: com.github.openshift.api.pki.v1.IssuerThumbprint
 - name: io.k8s.apimachinery.pkg.apis.meta.v1.Condition
   map:
     fields:
