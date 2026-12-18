@@ -154,6 +154,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1.FileReferenceSourceApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("ForwardPlugin"):
 		return &operatorv1.ForwardPluginApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("GatewayAPIIngressConfig"):
+		return &operatorv1.GatewayAPIIngressConfigApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("GatewayConfig"):
 		return &operatorv1.GatewayConfigApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("GathererStatus"):
@@ -180,6 +182,8 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1.IBMCloudCSIDriverConfigSpecApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IBMLoadBalancerParameters"):
 		return &operatorv1.IBMLoadBalancerParametersApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("Ingress"):
+		return &operatorv1.IngressApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressController"):
 		return &operatorv1.IngressControllerApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerCaptureHTTPCookie"):
@@ -210,6 +214,10 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1.IngressControllerStatusApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("IngressControllerTuningOptions"):
 		return &operatorv1.IngressControllerTuningOptionsApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IngressSpec"):
+		return &operatorv1.IngressSpecApplyConfiguration{}
+	case v1.SchemeGroupVersion.WithKind("IngressStatus"):
+		return &operatorv1.IngressStatusApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("InsightsOperator"):
 		return &operatorv1.InsightsOperatorApplyConfiguration{}
 	case v1.SchemeGroupVersion.WithKind("InsightsOperatorSpec"):
@@ -470,10 +478,18 @@ func ForKind(kind schema.GroupVersionKind) interface{} {
 		return &operatorv1alpha1.EtcdBackupSpecApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("EtcdBackupStatus"):
 		return &operatorv1alpha1.EtcdBackupStatusApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("GatewayAPIIngressConfig"):
+		return &operatorv1alpha1.GatewayAPIIngressConfigApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("ImageContentSourcePolicy"):
 		return &operatorv1alpha1.ImageContentSourcePolicyApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("ImageContentSourcePolicySpec"):
 		return &operatorv1alpha1.ImageContentSourcePolicySpecApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("Ingress"):
+		return &operatorv1alpha1.IngressApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("IngressSpec"):
+		return &operatorv1alpha1.IngressSpecApplyConfiguration{}
+	case v1alpha1.SchemeGroupVersion.WithKind("IngressStatus"):
+		return &operatorv1alpha1.IngressStatusApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("OLM"):
 		return &operatorv1alpha1.OLMApplyConfiguration{}
 	case v1alpha1.SchemeGroupVersion.WithKind("OLMSpec"):
