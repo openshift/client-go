@@ -2,6 +2,8 @@ module github.com/openshift/client-go
 
 go 1.26.0
 
+replace github.com/openshift/api => github.com/bhperry/openshift-api v0.0.0-20261218160334-5723f3e4b3ae
+
 require (
 	github.com/openshift/api v0.0.0-20261215204011-22fdc63c3a3e
 	github.com/openshift/build-machinery-go v0.0.0-20250530140348-dc5b2804eeee
